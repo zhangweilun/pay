@@ -1,0 +1,45 @@
+# Solana DEX Arbitrage Bot Configuration
+
+# Solana Configuration
+solana:
+  rpc_url: "https://api.mainnet-beta.solana.com"
+  ws_url: "wss://api.mainnet-beta.solana.com"
+  commitment: "confirmed"
+
+# Arbitrage Strategy
+arbitrage:
+  min_profit_threshold: 0.5  # Minimum profit percentage (0.5%)
+  max_slippage: 1.0           # Maximum slippage percentage
+  max_trade_amount: 1.0       # Maximum trade amount in SOL
+  min_trade_amount: 0.01      # Minimum trade amount in SOL
+  price_check_interval: 2     # Seconds between price checks
+
+# DEX Configuration
+dex:
+  raydium_api_url: "https://api.raydium.io/v2/sdk/liquidity/mainnet.json"
+  jupiter_api_url: "https://price.jup.ag/v6/price"
+  jupiter_swap_url: "https://quote-api.jup.ag/v6/quote"
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  log_file: "logs/arbitrage.log"
+  max_file_size: 10485760   # 10MB
+  backup_count: 5
+
+# Database Configuration
+database:
+  path: "data/arbitrage.db"
+
+# Trading Pairs
+trading_pairs:
+  - base_token: "So11111111111111111111111111111111111111112"
+    quote_token: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    base_token_symbol: "SOL"
+    quote_token_symbol: "USDC"
+
+# Additional pairs (uncomment to enable)
+#  - base_token: "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+#    quote_token: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+#    base_token_symbol: "USDT"
+#    quote_token_symbol: "USDC"
